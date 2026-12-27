@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "extensions": {
+    "motion": {
+      "build": "1.1s cubic-bezier(.16,1,.3,1), once; off for reduced motion"
+    },
+    "breakpoints": {
+      "single-column": "62rem",
+      "phone": "40rem"
+    }
+  },
+  "components": [],
+  "narrative": {
+    "northStar": "The building plan"
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "3d22e81458590712a2a210725241a85fb053ffa3c947c685f5a7ee8b07382095"
+  }
+}
