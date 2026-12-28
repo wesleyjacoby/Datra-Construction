@@ -7,6 +7,7 @@ colors:
   navy: "#2b2d42"
   paper: "#ffffff"
   tint: "#edf2f4"
+  draft: "#aeb5c4"
 typography:
   display:
     fontFamily: "Barlow Condensed, Barlow, sans-serif"
@@ -43,7 +44,7 @@ components:
 A white drafting sheet with navy line work, where solid red marks what gets built.
 
 ## Colors
-Wall red is for large areas and the wordmark. Red ink is for button fills, focus and hover, where contrast matters. Navy carries text and every line. Tint sets the contact sheet apart.
+Wall red is for large areas and the wordmark. Red ink is for button fills, focus and hover, where contrast matters. Navy carries text and structural lines. Draft, a pale grey-navy, is for thin drawn detail that must stay behind the writing. Tint sets the contact sheet apart.
 
 ## Typography
 Barlow Condensed for names, figures, headings and buttons. Barlow for reading. Architects Daughter only for annotations on a drawing.
@@ -55,12 +56,13 @@ One framed sheet, up to 90rem, divided by full-width rules. Two columns become o
 Flat. No shadows; hierarchy comes from line, fill and size.
 
 ## Shapes
-Square corners and 2px navy rules. The only curves are door swings and the revision cloud.
+Square corners and 2px navy rules. Curves appear only in drawings: door swings, fixtures, trees and grid bubbles.
 
 ## Components
-Floor plan (rooms in red walls), title block (ruled cells), ruled form, revision cloud for a quoted note.
+Floor plan (rooms in red walls, with pale fixtures at the edges), sheet frame with grid references, generic house elevation (About), generic site plan (Contact), title block (ruled cells), ruled form, crossed red setting-out lines around the quoted review.
 
 ## Do's and Don'ts
 - Do keep facts to the ones listed in PRODUCT.md.
+- Don't put drawn detail behind text, or add invented measurements, scales or drawing numbers.
 - Don't add rounded cards, shadows or gradients.
 - Don't use the handwritten face for body copy or controls.

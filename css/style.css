@@ -11,6 +11,10 @@
   --paper: #fff;
   --tint: #edf2f4;
   --line: 2px solid var(--navy);
+  /* thin, pale line for drawn detail, so it stays behind the writing */
+  --draft: #aeb5c4;
+  --draft-line: 1px solid var(--draft);
+  --draft-text: #626880;
   --body: "Barlow", system-ui, sans-serif;
   --display: "Barlow Condensed", "Barlow", sans-serif;
   --note: "Architects Daughter", "Barlow", sans-serif;
@@ -28,7 +32,27 @@ h2 { font: 700 clamp(2.25rem, 4.5vw, 3.5rem)/1.02 var(--display); text-wrap: bal
 a { color: inherit; text-underline-offset: .2em; }
 a:hover { color: var(--red-ink); }
 
-.sheet { max-width: 90rem; margin: 0 auto; border: var(--line); }
+.sheet { position: relative; max-width: 90rem; margin: 0 auto; border: var(--line); }
+
+/* ---------- drawn detail ---------- */
+.sheet svg { fill: none; stroke: var(--draft); stroke-width: 1.5; }
+.sheet svg * { vector-effect: non-scaling-stroke; }
+.setting-out { stroke-dasharray: 10 5 2 5; }
+.boundary { stroke-dasharray: 14 5 3 5; }
+
+/* the strip of grid references outside the frame */
+.zones { --strip: 1.5rem; position: absolute; inset: calc(-1 * var(--strip) - 2px); border: var(--draft-line); pointer-events: none; }
+.zones div { position: absolute; display: flex; }
+.zones i { flex: 1; display: grid; place-items: center; font: .75rem/1 var(--body); color: var(--draft-text); }
+.zone-top, .zone-bottom { inset-inline: var(--strip); height: var(--strip); }
+.zone-left, .zone-right { inset-block: var(--strip); width: var(--strip); flex-direction: column; }
+.zone-top { top: 0; }
+.zone-bottom { bottom: 0; }
+.zone-left { left: 0; }
+.zone-right { right: 0; }
+:is(.zone-left, .zone-right) i { width: 100%; }
+:is(.zone-top, .zone-bottom) i + i { border-left: var(--draft-line); }
+:is(.zone-left, .zone-right) i + i { border-top: var(--draft-line); }
 
 /* ---------- first sheet ---------- */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--pad); align-items: center; padding: var(--pad); min-height: min(46rem, calc(100svh - 9.5rem)); }
@@ -45,18 +69,59 @@ h1 { font-family: var(--display); font-weight: 700; }
 .button:disabled { opacity: .65; cursor: progress; }
 
 /* ---------- the floor plan ---------- */
-.dimension { position: relative; text-align: center; font: 1.125rem/1.4 var(--note); padding-bottom: 1rem; margin-bottom: 1rem; }
+.drawing { --rail: 3.5rem; }
+.dimension { position: relative; text-align: center; font: 1.125rem/1.4 var(--note); padding-bottom: 1rem; margin: 0 var(--rail) 1rem 0; }
 .dimension::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: linear-gradient(var(--navy), var(--navy)) center / 100% 2px no-repeat; border-inline: var(--line); }
 
-.plan { --wall: clamp(.875rem, 2vw, 1.875rem); list-style: none; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(12rem, 16rem) minmax(10rem, 13rem); gap: var(--wall); padding: var(--wall); background: var(--red); border: var(--line); animation: build 1.1s cubic-bezier(.16, 1, .3, 1) both; }
+.set-out { --wall: clamp(.875rem, 2vw, 1.875rem); position: relative; padding: 0 var(--rail) 3.5rem 0; }
+.plan { --door: 3rem; --cut: calc(var(--wall) + 4px); list-style: none; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 16rem 13rem; gap: var(--wall); padding: var(--wall); background: var(--red); border: var(--line); animation: build 1.1s cubic-bezier(.16, 1, .3, 1) both; }
 .room { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; padding: 1rem; background: var(--paper); border: var(--line); text-align: center; }
 .room strong { font: 700 clamp(2.5rem, 4.6vw, 4.25rem)/1 var(--display); }
 .room span { font: 1.0625rem/1.35 var(--note); max-width: 14ch; }
 .room-maintenance { grid-column: 1 / -1; }
-/* door openings: a gap cut in the wall, with its swing */
-.room-deposit::after, .room-maintenance::before { content: ""; position: absolute; width: 3rem; height: 3rem; border: var(--line); }
-.room-deposit::after { right: -2px; bottom: -2px; border-width: 2px 0 0 2px; border-radius: 100% 0 0 0; }
-.room-maintenance::before { left: 62%; top: -2px; border-width: 0 0 2px 2px; border-radius: 0 0 0 100%; }
+
+/* openings: cut through the wall and the line on each side of it */
+.door, .window { position: absolute; z-index: 1; background: var(--paper); }
+.door { width: var(--door); height: var(--cut); border-inline: var(--line); }
+.window { border: var(--line); }
+.window::after { content: ""; position: absolute; inset: calc(50% - .5px) 0 auto; border-top: 1px solid var(--navy); }
+.window-top, .window-bottom { left: 32%; width: 36%; height: var(--cut); }
+.window-left, .window-right { top: 34%; height: 32%; width: var(--cut); }
+:is(.window-left, .window-right)::after { inset: 0 auto 0 calc(50% - .5px); border: 0; border-left: 1px solid var(--navy); }
+.window-top { bottom: 100%; }
+.window-bottom { top: 100%; left: 60%; width: 24%; }
+.window-left { right: 100%; }
+.window-right { left: 100%; }
+
+.swing, .fixture { position: absolute; overflow: visible; }
+.swing { width: var(--door); height: var(--door); }
+.door-one, .door-two { bottom: 100%; }
+.swing-one, .swing-two { top: 0; }
+.door-front { top: 100%; }
+.swing-front { bottom: 0; }
+.door-one, .swing-one { left: 17%; }
+.door-two, .swing-two { right: 17%; }
+.door-front, .swing-front { left: 17%; }
+
+.counter { top: 0; right: 0; width: 72%; }
+.bath { top: 0; left: 0; width: 44%; }
+.basin { top: 0; right: 12%; width: 17%; }
+.couch { top: 12%; left: 0; height: 50%; }
+.table { top: 50%; right: 6%; width: 15%; translate: 0 -50%; }
+
+/* grid bubbles, each centred on a wall */
+.grid-letters i, .grid-numbers i { position: absolute; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: var(--draft-line); border-radius: 50%; font: .875rem/1 var(--note); color: var(--draft-text); translate: -50% 0; }
+.grid-numbers i { translate: 0 -50%; }
+.grid-letters { position: absolute; left: calc(var(--wall) / 2 + 2px); right: calc(var(--rail) + var(--wall) / 2 + 2px); bottom: 0; height: 1.75rem; }
+.grid-letters i:nth-child(2) { left: 50%; }
+.grid-letters i:nth-child(3) { left: 100%; }
+.grid-numbers { position: absolute; right: 0; top: calc(var(--wall) / 2 + 2px); bottom: calc(3.5rem + var(--wall) / 2 + 2px); width: 1.75rem; }
+.grid-numbers i:nth-child(2) { top: calc(16rem + var(--wall)); }
+.grid-numbers i:nth-child(3) { top: 100%; }
+.grid-letters i::before, .grid-numbers i::before { content: ""; position: absolute; }
+.grid-letters i::before { left: 50%; bottom: 100%; height: 1.75rem; border-left: var(--draft-line); }
+.grid-numbers i::before { top: 50%; right: 100%; width: 1.75rem; border-top: var(--draft-line); }
+.grid-numbers::before { content: ""; position: absolute; left: -.875rem; inset-block: 0; border-left: var(--draft-line); }
 
 /* the walls go up once, left to right */
 @keyframes build { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
@@ -71,13 +136,28 @@ dd { font: 700 1.625rem/1.2 var(--display); }
 /* ---------- about ---------- */
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; padding: clamp(4rem, 8vw, 7rem) var(--pad); }
 .about p { max-width: 62ch; }
-/* revision cloud, the draughtsman's way of marking a note */
-.revision { padding: 1rem; border: 14px solid transparent; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' fill='none' stroke='%23ef233c' stroke-width='2'%3E%3Cpath d='M15 15Q22 1 30 15Q38 1 45 15Q59 22 45 30Q59 38 45 45Q38 59 30 45Q22 59 15 45Q1 38 15 30Q1 22 15 15Z'/%3E%3C/svg%3E") 15 round; }
-.revision blockquote p { font: 700 clamp(1.5rem, 2.4vw, 2rem)/1.3 var(--display); }
+/* setting-out lines: they run past each corner and cross, with a tick on each crossing */
+.review {
+  --rule: linear-gradient(var(--red), var(--red));
+  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' stroke='%23ef233c' stroke-width='2'%3E%3Cpath d='M5 19L19 5'/%3E%3C/svg%3E");
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  background:
+    var(--tick) 0 0, var(--tick) 100% 0, var(--tick) 0 100%, var(--tick) 100% 100%,
+    var(--rule) 0 11px / 100% 2px, var(--rule) 0 calc(100% - 11px) / 100% 2px,
+    var(--rule) 11px 0 / 2px 100%, var(--rule) calc(100% - 11px) 0 / 2px 100%;
+  background-repeat: no-repeat;
+}
+.review blockquote p { font: 700 clamp(1.5rem, 2.4vw, 2rem)/1.3 var(--display); }
+/* the house front stands on the contact section's top rule */
+.about { padding-bottom: 0; }
+.elevation { grid-column: 1 / -1; display: block; width: calc(100% + 2 * var(--pad)); height: clamp(11rem, 21vw, 19.5rem); margin-inline: calc(-1 * var(--pad)); }
 figcaption { margin-top: 1rem; font-size: 1rem; }
 
 /* ---------- contact ---------- */
 .contact { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 6vw, 6rem); padding: clamp(4rem, 8vw, 7rem) var(--pad); background: var(--tint); border-top: var(--line); scroll-margin-top: 1rem; }
+.contact { grid-template-rows: auto 1fr; row-gap: 2rem; }
+.contact > :nth-child(2) { grid-area: 1 / 2 / 3 / 3; }
+.site-plan { align-self: end; width: 100%; max-width: 25rem; }
 .phone-line { margin: 2rem 0; }
 address { font-style: normal; }
 form { border: var(--line); background: var(--paper); }
@@ -98,8 +178,16 @@ footer :focus-visible { outline-color: #fff; }
 @media (max-width: 62rem) {
   .hero, .about, .contact { grid-template-columns: minmax(0, 1fr); }
   .hero { min-height: 0; }
+  .contact { grid-template-rows: none; }
+  .contact > :nth-child(2) { grid-area: auto; }
+  .zones { display: none; }
   .mark { font-size: clamp(6rem, 29vw, 15rem); }
   .trade { font-size: clamp(3rem, 14.4vw, 7.4rem); }
+}
+
+/* room in the margin for the grid references */
+@media (min-width: 62.01rem) {
+  body { padding: 2.25rem; }
 }
 
 @media (max-width: 40rem) {
@@ -107,9 +195,11 @@ footer :focus-visible { outline-color: #fff; }
   .title-block { grid-template-columns: 1fr; }
   .title-block > div + div { border-left: 0; border-top: var(--line); }
   .plan { grid-template-rows: minmax(9rem, auto) minmax(8rem, auto); }
-  .room { padding: .75rem .25rem 2.5rem; }
-  .room-deposit::after, .room-maintenance::before { width: 1.75rem; height: 1.75rem; }
-  .room-maintenance { padding: 2.25rem .25rem 1rem; }
+  .room { padding: .75rem .25rem; }
+  .drawing { --rail: 0px; }
+  .plan { --door: 1.75rem; }
+  .fixture, .grid-numbers { display: none; }
+  .room-maintenance { padding: 2.25rem .25rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

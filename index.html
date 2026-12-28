@@ -21,6 +21,14 @@
 </head>
 <body>
   <main class="sheet">
+    <!-- drawing-sheet grid references around the frame -->
+    <div class="zones" aria-hidden="true">
+      <div class="zone-top"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i></div>
+      <div class="zone-bottom"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i></div>
+      <div class="zone-left"><i>A</i><i>B</i><i>C</i><i>D</i><i>E</i><i>F</i></div>
+      <div class="zone-right"><i>A</i><i>B</i><i>C</i><i>D</i><i>E</i><i>F</i></div>
+    </div>
+
     <header class="hero">
       <div class="intro">
         <h1><span class="mark">DATRA</span> <span class="trade">construction</span></h1>
@@ -34,11 +42,30 @@
 
       <div class="drawing">
         <p class="dimension">our terms</p>
+        <div class="set-out">
         <ul class="plan">
-          <li class="room room-deposit"><strong>0%</strong> <span>deposit required</span></li>
-          <li class="room room-guarantee"><strong>5 year</strong> <span>structural guarantee</span></li>
-          <li class="room room-maintenance"><strong>3 month</strong> <span>maintenance plan</span></li>
+          <li class="room room-deposit"><strong>0%</strong> <span>deposit required</span>
+              <i class="window window-top"></i><i class="window window-left"></i>
+              <svg class="fixture counter" viewBox="0 0 170 38" aria-hidden="true"><path d="M0 0H170V38H0ZM56 7H112V31H56ZM84 7V31M126 0V38"/><circle cx="138" cy="11" r="5"/><circle cx="157" cy="11" r="5"/><circle cx="138" cy="27" r="5"/><circle cx="157" cy="27" r="5"/></svg>
+          </li>
+          <li class="room room-guarantee"><strong>5 year</strong> <span>structural guarantee</span>
+              <i class="window window-top"></i><i class="window window-right"></i>
+              <svg class="fixture bath" viewBox="0 0 112 48" aria-hidden="true"><path d="M0 0H112V48H0ZM18 6H92Q106 6 106 24T92 42H18Q7 42 7 24T18 6Z"/><circle cx="18" cy="24" r="3"/></svg>
+              <svg class="fixture basin" viewBox="0 0 44 32" aria-hidden="true"><path d="M0 0H44V32H0ZM22 0V9"/><ellipse cx="22" cy="17" rx="15" ry="10"/></svg>
+          </li>
+          <li class="room room-maintenance"><strong>3 month</strong> <span>maintenance plan</span>
+              <i class="door door-one"></i><svg class="swing swing-one" viewBox="0 0 48 48" aria-hidden="true"><path d="M0 0V48A48 48 0 0 0 48 0M4 0V47"/></svg>
+              <i class="door door-two"></i><svg class="swing swing-two" viewBox="0 0 48 48" aria-hidden="true"><path d="M48 0V48A48 48 0 0 1 0 0M44 0V47"/></svg>
+              <i class="door door-front"></i><svg class="swing swing-front" viewBox="0 0 48 48" aria-hidden="true"><path d="M0 48V0A48 48 0 0 1 48 48M4 48V1"/></svg>
+              <i class="window window-right"></i><i class="window window-bottom"></i>
+              <svg class="fixture couch" viewBox="0 0 44 112" aria-hidden="true"><path d="M0 0H44V112H0ZM12 12H44M12 100H44M12 12V100M12 56H44"/></svg>
+              <svg class="fixture table" viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="27"/><path d="M33 15V2H59V15M33 77V90H59V77M15 33H2V59H15M77 33H90V59H77"/></svg>
+          </li>
         </ul>
+        <!-- grid lines and bubbles, set out on the walls -->
+        <div class="grid-letters" aria-hidden="true"><i>A</i><i>B</i><i>C</i></div>
+        <div class="grid-numbers" aria-hidden="true"><i>1</i><i>2</i><i>3</i></div>
+        </div>
       </div>
     </header>
 
@@ -53,12 +80,25 @@
         <h2 id="about-heading">Who you’ll be building with</h2>
         <p>At Datra Construction, we take great pride in our excellent workmanship, competitive fees, and the ability to deliver outstanding results. Since our founding in 1986, we’ve worked hard towards building and maintaining an excellent reputation as the leading Cape Town contractor operating in the Table View area and surrounds.</p>
       </div>
-      <figure class="revision">
+      <figure class="review">
         <blockquote>
           <p>Best building company ever! On time, within budget, attention to detail, proper advice and so easy to work with! I cannot recommend David and his team enough.</p>
         </blockquote>
         <figcaption>Derryn Brigg, on <a href="https://www.facebook.com/profile.php?id=100063630060930" rel="noopener" target="_blank">Facebook</a>, January 2023</figcaption>
       </figure>
+      <!-- a generic house front, not a Datra project. It stands on the rule below. -->
+      <svg class="elevation" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path d="M430 260V138M640 138V260M410 130H660L600 52H470ZM410 130V138H660V130"/>
+        <path d="M640 168H800V260M640 160H812V168H640"/>
+        <path d="M555 52V34H579V52M551 34H583"/>
+        <path d="M452 164h58v50h-58ZM574 164h50v50h-50ZM526 168h32v86h-32ZM662 188h118v72h-118ZM481 164V214M599 164V214M448 214H514M570 214H628M662 206H780M662 224H780M662 242H780M518 260V254H566V260"/>
+        <circle cx="551" cy="214" r="2"/>
+        <path d="M0 210H60V260M0 202H64V210M120 260V202H430M120 210H430M800 210H1140V260M812 202H1144V210H1140"/>
+        <path d="M60 218H120M60 252H120M72 218V252M84 218V252M96 218V252M108 218V252"/>
+        <path class="setting-out" d="M340 52H470M340 130H410M352 40V260"/>
+        <path d="M346 58L358 46M346 136L358 124"/>
+        <path d="M230 260V150M230 191l-18 -21M230 178l18 -21"/><circle cx="230" cy="150" r="46"/><path d="M930 260V142M930 189l-21 -23M930 173l21 -23"/><circle cx="930" cy="142" r="52"/><path d="M1030 260V176M1030 203l-12 -14M1030 194l12 -14"/><circle cx="1030" cy="176" r="30"/>
+      </svg>
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-heading">
@@ -90,6 +130,15 @@
         <p class="status success" role="status" hidden>Thank you! We’ll get back to you shortly.</p>
         <p class="status error" role="alert" hidden>Your message didn’t send. Please try again, or call us on <a href="tel:+27769050389">076 9050 389</a>.</p>
       </div>
+      <!-- a generic site plan, not a map of the address -->
+      <svg class="site-plan" viewBox="0 0 480 250" aria-hidden="true">
+        <path class="boundary" d="M20 14H372V196H20Z"/>
+        <path d="M0 212H480M0 246H480"/><path class="setting-out" d="M0 229H480"/>
+        <path d="M110 50H270V92H318V150H242V138H110ZM110 50L154 94L110 138M154 94H226L270 50M226 94L253 121L242 138M270 92L299 121L318 92M299 121L318 150M299 121H253"/>
+        <path d="M262 150V212M310 150V212M150 138V212M168 138V212"/>
+        <circle cx="62" cy="52" r="24"/><path d="M58 52h8M62 48v8"/><circle cx="58" cy="160" r="18"/><path d="M54 160h8M58 156v8"/><circle cx="100" cy="172" r="13"/><path d="M96 172h8M100 168v8"/><circle cx="342" cy="46" r="19"/><path d="M338 46h8M342 42v8"/>
+        <circle cx="430" cy="66" r="24"/><path d="M430 104V24L419 66H441L430 24M424 18V4L436 18V4"/>
+      </svg>
     </section>
 
     <footer>
